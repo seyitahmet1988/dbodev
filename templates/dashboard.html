@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Fraud Paneli{% endblock %}
+{% block content %}
+<h1>Şüpheli İşlem Kontrol Paneli</h1>
+<section class="cards">
+  <article><span>Kullanıcı</span><strong>{{ summary.user_count }}</strong></article>
+  <article><span>İşlem</span><strong>{{ summary.transaction_count }}</strong></article>
+  <article><span>Açık Alarm</span><strong>{{ summary.open_alert_count }}</strong></article>
+  <article><span>Toplam Tutar</span><strong>{{ "%.2f"|format(summary.total_amount) }} TRY</strong></article>
+</section>
+<h2>Son Açık Alarmlar</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Tip</th><th>Şiddet</th><th>Risk</th><th>Kullanıcı</th><th>Tutar</th><th>Mağaza</th><th>Şehir</th></tr></thead>
+  <tbody>
+  {% for row in alerts %}
+    <tr><td>{{ row.alert_type }}</td><td>{{ row.severity }}</td><td>{{ row.risk_score }}</td><td>{{ row.full_name }}</td><td>{{ row.amount }} TRY</td><td>{{ row.merchant_name }}</td><td>{{ row.city }}</td></tr>
+  {% else %}<tr><td colspan="7">Açık alarm bulunmuyor.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

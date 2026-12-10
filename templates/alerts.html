@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Alarmlar{% endblock %}
+{% block content %}
+<h1>Şüpheli İşlem Alarmları</h1>
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Tip</th><th>Şiddet</th><th>Kullanıcı</th><th>Tutar</th><th>Konum</th><th>Durum</th><th>İşlem</th></tr></thead>
+  <tbody>{% for row in rows %}<tr>
+    <td>{{ row.alert_id }}</td><td>{{ row.alert_type }}</td><td>{{ row.severity }}</td><td>{{ row.full_name }}</td><td>{{ row.amount }} TRY</td><td>{{ row.city }}, {{ row.country }}</td><td>{{ row.status }}</td>
+    <td><form action="{{ url_for('review_alert', alert_id=row.alert_id) }}" method="post" class="inline-form">
+      <select name="status"><option>INCELENIYOR</option><option>ONAYLANDI</option><option>KAPALI</option></select>
+      <input name="resolver" placeholder="İnceleyen">
+      <input name="note" placeholder="Not">
+      <button type="submit">Kaydet</button>
+    </form></td>
+  </tr>{% else %}<tr><td colspan="8">Açık alarm bulunmuyor.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

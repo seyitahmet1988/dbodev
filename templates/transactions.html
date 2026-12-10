@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}İşlemler{% endblock %}
+{% block content %}
+<h1>İşlem Yönetimi</h1>
+<section class="panel">
+  <h2>Yeni İşlem Ekle</h2>
+  <form action="{{ url_for('add_transaction') }}" method="post" class="grid-form">
+    <label>Hesap
+      <select name="account_id" required>{% for row in accounts %}<option value="{{ row.account_id }}">{{ row.iban }}</option>{% endfor %}</select>
+    </label>
+    <label>Kart
+      <select name="card_id" required>{% for row in cards %}<option value="{{ row.card_id }}" data-account="{{ row.account_id }}">{{ row.card_number_masked }}</option>{% endfor %}</select>
+    </label>
+    <label>Mağaza
+      <select name="merchant_id" required>{% for row in merchants %}<option value="{{ row.merchant_id }}">{{ row.merchant_name }}</option>{% endfor %}</select>
+    </label>
+    <label>Lokasyon
+      <select name="location_id" required>{% for row in locations %}<option value="{{ row.location_id }}">{{ row.city }} - {{ row.country }}</option>{% endfor %}</select>
+    </label>
+    <label>Tutar (TRY)<input name="amount" type="number" min="0.01" step="0.01" required></label>
+    <label>Açıklama<input name="description" maxlength="255"></label>
+    <button type="submit">İşlemi Kaydet</button>
+  </form>
+</section>
+<h2>İşlem Listesi</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Zaman</th><th>Kullanıcı</th><th>Mağaza</th><th>Şehir</th><th>Tutar</th><th>Durum</th><th>Risk</th></tr></thead>
+  <tbody>{% for row in rows %}<tr>
+    <td>{{ row.transaction_id }}</td><td>{{ row.transaction_time }}</td><td>{{ row.full_name }}</td><td>{{ row.merchant_name }}</td><td>{{ row.city }}</td><td>{{ row.amount }} TRY</td><td>{{ row.status }}</td><td>{{ row.risk_score }}</td>
+  </tr>{% else %}<tr><td colspan="8">İşlem bulunmuyor.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}
