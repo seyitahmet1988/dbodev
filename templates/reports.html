@@ -5,11 +5,11 @@
 <h2>Kullanıcı Risk Özeti</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>Kullanıcı</th><th>Seviye</th><th>İşlem</th><th>Alarm</th><th>Toplam Tutar</th><th>Maks. Risk</th></tr></thead>
-  <tbody>{% for row in risk_users %}<tr><td>{{ row.full_name }}</td><td>{{ row.risk_level }}</td><td>{{ row.toplam_islem }}</td><td>{{ row.toplam_alarm }}</td><td>{{ row.toplam_tutar }} TRY</td><td>{{ row.en_yuksek_risk }}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for row in risk_users %}<tr><td>{{ row.full_name }}</td><td>{{ row.risk_level|turkce_etiket }}</td><td>{{ row.toplam_islem }}</td><td>{{ row.toplam_alarm }}</td><td>{{ row.toplam_tutar }} TRY</td><td>{{ row.en_yuksek_risk }}</td></tr>{% else %}<tr><td colspan="6">Raporlanacak kullanıcı bulunmuyor.</td></tr>{% endfor %}</tbody>
 </table></div>
 <h2>Şüpheli İşlem Görünümü</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>ID</th><th>Zaman</th><th>Kullanıcı</th><th>Mağaza</th><th>Konum</th><th>Tutar</th><th>Risk</th><th>Alarm</th></tr></thead>
-  <tbody>{% for row in suspect %}<tr><td>{{ row.transaction_id }}</td><td>{{ row.transaction_time }}</td><td>{{ row.full_name }}</td><td>{{ row.merchant_name }}</td><td>{{ row.city }} - {{ row.country }}</td><td>{{ row.amount }} TRY</td><td>{{ row.risk_score }}</td><td>{{ row.alert_type }}</td></tr>{% endfor %}</tbody>
+  <tbody>{% for row in suspect %}<tr><td>{{ row.transaction_id }}</td><td>{{ row.transaction_time }}</td><td>{{ row.full_name }}</td><td>{{ row.merchant_name }}</td><td>{{ row.city }} - {{ row.country }}</td><td>{{ row.amount }} TRY</td><td>{{ row.risk_score }}</td><td>{{ row.alert_type|turkce_etiket }}</td></tr>{% else %}<tr><td colspan="8">Şüpheli işlem bulunmuyor.</td></tr>{% endfor %}</tbody>
 </table></div>
 {% endblock %}

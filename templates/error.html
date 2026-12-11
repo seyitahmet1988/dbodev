@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Veritabanı bağlantı hatası{% endblock %}
+{% block content %}
+<section class="panel error-panel">
+  <h1>Veritabanına bağlanılamadı</h1>
+  <p>MySQL sunucusunun çalıştığını; yerel kurulumda <code>.env</code>, Codespaces'te ise Compose bağlantı ayarlarının doğru olduğunu kontrol edin.</p>
+  <p>Kurulum adımları için depo kökündeki README dosyasına bakın.</p>
+</section>
+{% endblock %}

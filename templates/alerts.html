@@ -5,9 +5,9 @@
 <div class="table-wrap"><table>
   <thead><tr><th>ID</th><th>Tip</th><th>Şiddet</th><th>Kullanıcı</th><th>Tutar</th><th>Konum</th><th>Durum</th><th>İşlem</th></tr></thead>
   <tbody>{% for row in rows %}<tr>
-    <td>{{ row.alert_id }}</td><td>{{ row.alert_type }}</td><td>{{ row.severity }}</td><td>{{ row.full_name }}</td><td>{{ row.amount }} TRY</td><td>{{ row.city }}, {{ row.country }}</td><td>{{ row.status }}</td>
+    <td>{{ row.alert_id }}</td><td>{{ row.alert_type|turkce_etiket }}</td><td>{{ row.severity|turkce_etiket }}</td><td>{{ row.full_name }}</td><td>{{ row.amount }} TRY</td><td>{{ row.city }}, {{ row.country }}</td><td>{{ row.status|turkce_etiket }}</td>
     <td><form action="{{ url_for('review_alert', alert_id=row.alert_id) }}" method="post" class="inline-form">
-      <select name="status"><option>INCELENIYOR</option><option>ONAYLANDI</option><option>KAPALI</option></select>
+      <select name="status"><option value="INCELENIYOR">İnceleniyor</option><option value="ONAYLANDI">Onaylandı</option><option value="KAPALI">Kapalı</option></select>
       <input name="resolver" placeholder="İnceleyen">
       <input name="note" placeholder="Not">
       <button type="submit">Kaydet</button>

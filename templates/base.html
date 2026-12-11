@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <nav>
+  <nav aria-label="Ana menü">
     <a class="brand" href="{{ url_for('dashboard') }}">Fraud Tespit</a>
     <a href="{{ url_for('dashboard') }}">Panel</a>
     <a href="{{ url_for('transactions') }}">İşlemler</a>
@@ -18,7 +18,7 @@
     {% with messages=get_flashed_messages(with_categories=true) %}
       {% if messages %}
         {% for category,message in messages %}
-          <div class="flash {{ category }}">{{ message }}</div>
+          <div class="flash {{ category }}" role="status">{{ message }}</div>
         {% endfor %}
       {% endif %}
     {% endwith %}

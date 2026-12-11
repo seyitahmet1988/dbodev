@@ -14,7 +14,7 @@
   <thead><tr><th>Tip</th><th>Şiddet</th><th>Risk</th><th>Kullanıcı</th><th>Tutar</th><th>Mağaza</th><th>Şehir</th></tr></thead>
   <tbody>
   {% for row in alerts %}
-    <tr><td>{{ row.alert_type }}</td><td>{{ row.severity }}</td><td>{{ row.risk_score }}</td><td>{{ row.full_name }}</td><td>{{ row.amount }} TRY</td><td>{{ row.merchant_name }}</td><td>{{ row.city }}</td></tr>
+    <tr><td>{{ row.alert_type|turkce_etiket }}</td><td>{{ row.severity|turkce_etiket }}</td><td>{{ row.risk_score }}</td><td>{{ row.full_name }}</td><td>{{ row.amount }} TRY</td><td>{{ row.merchant_name }}</td><td>{{ row.city }}</td></tr>
   {% else %}<tr><td colspan="7">Açık alarm bulunmuyor.</td></tr>{% endfor %}
   </tbody>
 </table>

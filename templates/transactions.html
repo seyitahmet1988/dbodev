@@ -4,12 +4,22 @@
 <h1>İşlem Yönetimi</h1>
 <section class="panel">
   <h2>Yeni İşlem Ekle</h2>
-  <form action="{{ url_for('add_transaction') }}" method="post" class="grid-form">
-    <label>Hesap
-      <select name="account_id" required>{% for row in accounts %}<option value="{{ row.account_id }}">{{ row.iban }}</option>{% endfor %}</select>
+  <form action="{{ url_for('add_transaction') }}" method="post" class="grid-form" id="transaction-form">
+    <label>Kişi / Hesap
+      <select name="account_id" id="account-select" required>
+        {% for user_id, user_accounts in accounts|groupby('user_id') %}
+          <optgroup label="{{ user_accounts[0].full_name }}">
+            {% for row in user_accounts %}<option value="{{ row.account_id }}">{{ row.iban }}</option>{% endfor %}
+          </optgroup>
+        {% endfor %}
+      </select>
     </label>
     <label>Kart
-      <select name="card_id" required>{% for row in cards %}<option value="{{ row.card_id }}" data-account="{{ row.account_id }}">{{ row.card_number_masked }}</option>{% endfor %}</select>
+      <select name="card_id" id="card-select" required>
+        <option value="" disabled selected>Önce hesap seçin</option>
+        {% for row in cards %}<option value="{{ row.card_id }}" data-account="{{ row.account_id }}">{{ row.card_number_masked }}</option>{% endfor %}
+      </select>
+      <small id="card-help" class="field-help"></small>
     </label>
     <label>Mağaza
       <select name="merchant_id" required>{% for row in merchants %}<option value="{{ row.merchant_id }}">{{ row.merchant_name }}</option>{% endfor %}</select>
@@ -26,7 +36,31 @@
 <div class="table-wrap"><table>
   <thead><tr><th>ID</th><th>Zaman</th><th>Kullanıcı</th><th>Mağaza</th><th>Şehir</th><th>Tutar</th><th>Durum</th><th>Risk</th></tr></thead>
   <tbody>{% for row in rows %}<tr>
-    <td>{{ row.transaction_id }}</td><td>{{ row.transaction_time }}</td><td>{{ row.full_name }}</td><td>{{ row.merchant_name }}</td><td>{{ row.city }}</td><td>{{ row.amount }} TRY</td><td>{{ row.status }}</td><td>{{ row.risk_score }}</td>
+    <td>{{ row.transaction_id }}</td><td>{{ row.transaction_time }}</td><td>{{ row.full_name }}</td><td>{{ row.merchant_name }}</td><td>{{ row.city }}</td><td>{{ row.amount }} TRY</td><td>{{ row.status|turkce_etiket }}</td><td>{{ row.risk_score }}</td>
   </tr>{% else %}<tr><td colspan="8">İşlem bulunmuyor.</td></tr>{% endfor %}</tbody>
 </table></div>
+<script>
+  const accountSelect = document.getElementById("account-select");
+  const cardSelect = document.getElementById("card-select");
+  const cardHelp = document.getElementById("card-help");
+  const cardOptions = Array.from(cardSelect.options).filter((option) => option.dataset.account);
+
+  function filterCards() {
+    const availableCards = cardOptions.filter((option) => option.dataset.account === accountSelect.value);
+    cardOptions.forEach((option) => {
+      option.hidden = !availableCards.includes(option);
+    });
+    cardSelect.disabled = availableCards.length === 0;
+    if (availableCards.length > 0) {
+      cardSelect.value = availableCards[0].value;
+      cardHelp.textContent = "";
+    } else {
+      cardSelect.value = "";
+      cardHelp.textContent = "Bu hesap için aktif kart bulunmuyor.";
+    }
+  }
+
+  accountSelect.addEventListener("change", filterCards);
+  filterCards();
+</script>
 {% endblock %}

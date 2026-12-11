@@ -59,7 +59,7 @@ CREATE TABLE locations (
     location_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     city VARCHAR(80) NOT NULL,
     district VARCHAR(80) NOT NULL,
-    country VARCHAR(80) NOT NULL DEFAULT 'Turkiye',
+    country VARCHAR(80) NOT NULL DEFAULT 'Türkiye',
     risk_score TINYINT UNSIGNED NOT NULL DEFAULT 0,
     CONSTRAINT chk_location_risk CHECK (risk_score BETWEEN 0 AND 100)
 ) ENGINE=InnoDB;
@@ -70,11 +70,15 @@ CREATE TABLE risk_rules (
     rule_name VARCHAR(100) NOT NULL,
     description VARCHAR(255),
     threshold_amount DECIMAL(15,2),
+    threshold_risk_score TINYINT UNSIGNED,
     threshold_count SMALLINT UNSIGNED,
     minutes_window SMALLINT UNSIGNED,
     score_weight TINYINT UNSIGNED NOT NULL,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
-    CONSTRAINT chk_rule_score CHECK (score_weight BETWEEN 0 AND 100)
+    CONSTRAINT chk_rule_score CHECK (score_weight BETWEEN 0 AND 100),
+    CONSTRAINT chk_rule_risk_threshold CHECK (
+        threshold_risk_score IS NULL OR threshold_risk_score BETWEEN 0 AND 100
+    )
 ) ENGINE=InnoDB;
 
 CREATE TABLE transactions (
@@ -97,6 +101,9 @@ CREATE TABLE transactions (
     CONSTRAINT chk_tx_amount CHECK (amount > 0)
 ) ENGINE=InnoDB;
 
+CREATE INDEX idx_transactions_account_time ON transactions(account_id, transaction_time);
+CREATE INDEX idx_transactions_time ON transactions(transaction_time);
+
 CREATE TABLE fraud_alerts (
     alert_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     transaction_id BIGINT UNSIGNED NOT NULL,
@@ -111,6 +118,8 @@ CREATE TABLE fraud_alerts (
     CONSTRAINT fk_alert_transaction FOREIGN KEY (transaction_id) REFERENCES transactions(transaction_id),
     CONSTRAINT fk_alert_rule FOREIGN KEY (rule_id) REFERENCES risk_rules(rule_id)
 ) ENGINE=InnoDB;
+
+CREATE INDEX idx_alerts_status_created ON fraud_alerts(status, created_at);
 
 CREATE TABLE alert_status_history (
     history_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
